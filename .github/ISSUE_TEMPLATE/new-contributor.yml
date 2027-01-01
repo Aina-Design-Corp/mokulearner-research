@@ -66,6 +66,9 @@ body:
         - label: "infrastructure"
         - label: "demographics"
         - label: "community_wellbeing"
+        - label: "land_governance"
+        - label: "education_workforce"
+        - label: "value_added"
 
   - type: dropdown
     id: data_format

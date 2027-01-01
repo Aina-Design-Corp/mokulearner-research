@@ -136,8 +136,11 @@ Contributions are tagged with topics from a controlled vocabulary. Each topic ma
 | **forestry** | observation | Forest and canopy systems | Canopy cover, native species |
 | **food_safety** | observation | Contamination and pathogen testing | Contamination testing, pathogens |
 | **infrastructure** | indicator | Built systems and capacity | Water system capacity, broadband coverage |
-| **demographics** | indicator | Population and governance data | Population by moku, employment by census tract |
+| **demographics** | indicator | Population, jobs and housing | Population by moku, employment by census tract |
 | **community_wellbeing** | indicator | Community quality of life and social determinant indicators | QOL surveys, food insecurity rates, social trust indices |
+| **land_governance** | spatial_overlay | Who holds land and what may happen on it | Land use districts, zoning, land ownership |
+| **education_workforce** | indicator | Schools, colleges and career pathways | School locations, training programs by moku |
+| **value_added** | either | Processing, packing, labeling and selling what is grown | Drying trials (obs), processing capacity by moku (ind) |
 
 ## Moku Districts
 

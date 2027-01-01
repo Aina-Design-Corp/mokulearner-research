@@ -59,6 +59,9 @@ Use this table to select the right [topic](topics.md) tags and `contribution_typ
 | Employment, income by neighborhood or district | `demographics` | indicator | Include baseline_context |
 | Community health surveys, food insecurity | `community_wellbeing` | indicator | Include baseline_context |
 | Water system capacity, broadband coverage | `infrastructure` | indicator | Include baseline_context |
+| Zoning, land use districts, land ownership | `land_governance` | spatial_overlay | Boundaries and designations |
+| School locations, training programs by moku | `education_workforce` | indicator | Include baseline_context |
+| Processing sites and capacity | `value_added` | indicator | Include baseline_context |
 
 See [topics.md](topics.md) for full scope definitions, contribution type guidance, and SDG mappings.
 
