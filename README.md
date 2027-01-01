@@ -1,8 +1,12 @@
 # Mokunet Research Commons
 
-Localizing cross-domain metrics for Hawaiʻi — bridging the gap between federal county-level baselines and the 33 traditional moku districts where community governance actually happens.
+Put your research in its moku, the traditional district it was collected in, and the people who care for that place can find it, question it and use it.
 
-**Start at the [Research Commons site](https://aina-design-corp.github.io/mokulearner-research/)** — what the commons is, why it exists, and an interactive walkthrough of your first contribution.
+**Start at the [Research Commons site](https://aina-design-corp.github.io/mokulearner-research/)** — what is here, what to leave out, and a step-by-step walkthrough of your first contribution.
+
+**Being tested.** Datasets are checked, reviewed and published here today. Linking them to the Mokunet shared map is built but not switched on, so none is on the map yet.
+
+**Leave out** locations of burials, cultural sites or rare species, knowledge a community has asked to keep, and personal information. Everything here is public, including its history.
 
 ## What Is This?
 
@@ -10,27 +14,26 @@ When a community measures its water or soil, that reading should count — and s
 
 **The resolution gap:** Hawaiʻi has 5 counties but 33 moku districts. Federal baseline indicators — farm counts, unemployment rates, median income, rainfall, energy production — are published at county resolution through the [Data Commons](https://datacommons.org/) knowledge graph. The Mokunet platform presents these as *island-effect baselines*: they tell you where things stand at the island level. Research gaps often occur within the island model.
 
-**Your research fills the gap — through two pathways:**
+**Your research can fill the gap in two ways:**
 
 - **Environmental observations** (water quality, soil tests, species surveys, air monitoring) show what conditions actually are at specific places.
 - **Community indicators** (demographics, employment, wellbeing surveys, infrastructure) refine the county-level federal statistics at the moku level.
 
-Both pathways resolve to specific moku districts and connect to shared sustainability goals, so a water quality study in Maunalua Bay and a food security survey in Waiʻanae become comparable side by side — making district-level variation visible for the first time. When your data includes coordinates, the platform anchors it to the right district automatically; for observation data without coordinates, a text description of geographic scope is sufficient. (For the underlying technical mechanics, see [docs/topics.md](docs/topics.md#how-contributions-are-wired-into-the-graph).)
+Each record with coordinates is matched to the moku it falls in, so a water quality study in Maunalua Bay and a food security survey in Waiʻanae can be read side by side. An observation without coordinates needs a short description of the area it covers. (For the technical mechanics, see [docs/topics.md](docs/topics.md#how-contributions-are-wired-into-the-graph).)
 
-**Hui Koʻe ʻĀina** ([huikoeaina.ainadesign.org](https://huikoeaina.ainadesign.org)) is the natural resource management portal where contributors and the learning community browse, query, and visualize this data on interactive maps. Governed under the UH Foundation, HKA provides the community entry point for University of Hawaiʻi and Hawaiʻi Pacific University research labs looking to de-silo their data.
+**Hui Koʻe ʻĀina** ([huikoeaina.ainadesign.org](https://huikoeaina.ainadesign.org)) is the network's research and training partner, and the community entry point for University of Hawaiʻi and Hawaiʻi Pacific University research labs.
 
 **Kuleana · commons reports** ([kuleana.ainadesign.org](https://kuleana.ainadesign.org)) is the companion public record of the work itself: who is caring for each moku, what they did, and what came of it. The first report tracks the 91 projects the State's fee on visitors paid for in fiscal year 2027. A commons report says what the work did; the observations contributed here show how the place is responding.
 
 **Contributions are:**
 - Version-controlled with full Git provenance
 - Validated automatically via GitHub Actions
-- Reviewed by community maintainers before ingestion
-- Compared against county-level baselines from Data Commons
+- Reviewed by a person before they are accepted
 - Publicly accessible as commons data (default)
 
-## Who Contributes?
+## Who It Is For
 
-Research labs across Hawaiʻi's university system and community organizations:
+The kinds of groups this is built for. Listing one does not mean it has contributed.
 
 | Institution | Example Labs / Groups | Focus Areas |
 |---|---|---|
@@ -40,7 +43,15 @@ Research labs across Hawaiʻi's university system and community organizations:
 | **Community organizations** | Watershed partnerships, conservation districts | Water, land environment |
 | **State & federal agencies** | DLNR, DOH, USGS, NOAA, USFWS | Multi-topic |
 
-Your research already has a place in the commons. Just bring your data — the contribution pipeline is designed to handle geographic anchoring, sustainability goal linkage, and baseline comparison, and that ingestion path is being brought online now.
+## Keep Your Data Where It Is
+
+A dataset can be listed by link, with nothing copied here: `metadata.json` carries a `link` in place of a `file`, and must name its moku. Links can be a DOI, a repository page or a Google Drive file.
+
+```json
+"link": { "url": "https://doi.org/…", "access": "open", "owner_agreed": "2027-02-02" }
+```
+
+The address becomes public, so the owner agrees first. `on_request` means readers ask the owner there. Maintainers turn ready rows of HKA's link register into entries with `npm run links -- register.csv`.
 
 ## How to Contribute
 
@@ -79,7 +90,6 @@ If your lab already uses Git for code, the same workflow applies to data.
 **You do NOT need to provide:**
 - Moku district IDs — auto-derived from coordinates, or inferred from your coverage description
 - SDG codes — auto-derived from your topic selections
-- Baseline comparisons — the platform links your data to county-level Data Commons indicators automatically
 
 ## Contribution Types
 
@@ -109,17 +119,10 @@ See [docs/topics.md](docs/topics.md) for the full topic taxonomy, contribution t
 
 ## How Contributions Join the Shared Map
 
-Contributed datasets become part of the [Mokunet](https://hawaii.mokunet.us)
-shared map with their provenance intact — who gathered each record, where, and
-when. Geocoded observations are anchored to their moku and to location cells on
-the shared map, then tied to the UN Sustainable Development Goals they measure.
-Indicator datasets additionally track exactly which county baselines they
-refine, which is why they need coordinates or explicit `moku_ids`.
-
-Both contribution types land on the same shared map, which is what enables
-cross-domain comparison at the district level. (The technical wiring — graph
-records, links, and cell resolution — is documented in
-[docs/topics.md](docs/topics.md#how-contributions-are-wired-into-the-graph).)
+This step is built and not switched on yet. Each contribution will be tied to its moku, to its topics, and to the
+global goals those topics relate to, with its source commit, so the map links back to the exact version held here.
+The same topics describe the map's own layers, so research can be read beside farm land, wetlands or schools. (The
+technical wiring is in [docs/topics.md](docs/topics.md#how-contributions-are-wired-into-the-graph).)
 
 ## Topic Taxonomy
 
@@ -167,9 +170,7 @@ All contributions must use an open data license:
 
 ## Current Contributions
 
-| Contributor | Dataset | Topics | Records |
-|---|---|---|---|
-| _example | [Oʻahu Wetland NWI Sample](contributions/_example/) | water, biodiversity, coastal | 50 |
+Listed on the [site](https://aina-design-corp.github.io/mokulearner-research/#datasets), which is built from `contributions/`. [contributions/_example/](contributions/_example/) is a worked example, not a contribution.
 
 ## Repository Structure
 
@@ -179,7 +180,7 @@ templates/                  Starter files for new contributions
 registry/                   Approved contributor registry
 contributions/              Contributed datasets (one directory per dataset)
 docs/                       Reference documentation
-site/                       Public GitHub Pages site (static, dependency-free)
+site/                       Public site pages; `npm run build` fills them from this repository into dist/
 samples/                    Private inbox for raw lab returns (gitignored)
 .claude/skills/             Project-local Claude Code skills
 scripts/validate-pr.mjs     Local validator (run before opening a PR)
@@ -188,8 +189,8 @@ scripts/validate-pr.mjs     Local validator (run before opening a PR)
 
 ## Links
 
-- [Mokunet Research Commons site](https://aina-design-corp.github.io/mokulearner-research/) — The contributor dashboard and walkthrough
-- [HKA Natural Resource Management](https://huikoeaina.ainadesign.org) — Browse, query, and contribute research data
+- [Mokunet Research Commons site](https://aina-design-corp.github.io/mokulearner-research/) — What is here, and how to contribute
+- [HKA Natural Resource Management](https://huikoeaina.ainadesign.org) — Research and training partner
 - [Mokunet Platform](https://hawaii.mokunet.us) — API backend and data pipeline
 - [Kuleana · commons reports](https://kuleana.ainadesign.org) — The public record of who is caring for each moku and what came of it
 - [Metadata Schema Reference](schemas/metadata.schema.json)

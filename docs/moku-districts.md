@@ -20,7 +20,7 @@ Mokunet recognizes 33 traditional Hawaiian moku (district) boundaries across 7 i
 | Moku ID | Traditional Name |
 |---|---|
 | `maui-kaanapali` | Kāʻanapali |
-| `maui-wailuku` | Wailuku |
+| `maui-lahaina` | Lāhainā |
 | `maui-hamakuapoko` | Hāmākuapoko |
 | `maui-hamakualoa` | Hāmākualoa |
 | `maui-koolau` | Koʻolau |
@@ -30,7 +30,7 @@ Mokunet recognizes 33 traditional Hawaiian moku (district) boundaries across 7 i
 | `maui-kahikinui` | Kahikinui |
 | `maui-honuaula` | Honuaʻula |
 | `maui-kula` | Kula |
-| `maui-pualikomohana` | Puaʻali Komohana |
+| `maui-puali-komohana` | Pūʻali Komohana (also called Wailuku) |
 
 ## Hawaiʻi Island (6 moku)
 
@@ -50,7 +50,7 @@ Mokunet recognizes 33 traditional Hawaiian moku (district) boundaries across 7 i
 | `kauai-kona` | Kona |
 | `kauai-puna` | Puna |
 | `kauai-koolau` | Koʻolau |
-| `kauai-halele-a` | Haleleʻa |
+| `kauai-halelea` | Haleleʻa |
 | `kauai-napali` | Nā Pali |
 
 ## Molokaʻi (2 moku)
@@ -64,16 +64,16 @@ Mokunet recognizes 33 traditional Hawaiian moku (district) boundaries across 7 i
 
 | Moku ID | Traditional Name |
 |---|---|
-| `lanai-kona` | Kona |
+| `lanai-lahaina` | Lāhainā |
 
 ## Niʻihau (1 moku)
 
 | Moku ID | Traditional Name |
 |---|---|
-| `niihau-niihau` | Niʻihau |
+| `niihau-kona` | Kona |
 
 **Note:** Niʻihau has `status: restricted` in the Mokunet system. Kahoʻolawe is excluded from the district system.
 
 ## Source
 
-Moku boundaries are derived from the State of Hawaiʻi GIS datasets, stored in the `moku_districts` Supabase table. See the [Mokunet documentation](https://hawaii.mokunet.us/lahui/research-commons/districts) for an interactive map.
+Moku boundaries are derived from the State of Hawaiʻi GIS datasets, and the ids are the ones the Mokunet shared map uses. To see a location fall into its moku, try the [demo on Kuleana · commons reports](https://kuleana.ainadesign.org/try/).

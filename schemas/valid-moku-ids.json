@@ -14,7 +14,7 @@
     "hawaii-kau",
     "hawaii-kona",
     "maui-kaanapali",
-    "maui-wailuku",
+    "maui-lahaina",
     "maui-hamakuapoko",
     "maui-hamakualoa",
     "maui-koolau",
@@ -24,15 +24,15 @@
     "maui-kahikinui",
     "maui-honuaula",
     "maui-kula",
-    "maui-pualikomohana",
+    "maui-puali-komohana",
     "kauai-kona",
     "kauai-puna",
     "kauai-koolau",
-    "kauai-halele-a",
+    "kauai-halelea",
     "kauai-napali",
     "molokai-koolau",
     "molokai-kona",
-    "lanai-kona",
-    "niihau-niihau"
+    "lanai-lahaina",
+    "niihau-kona"
   ]
 }

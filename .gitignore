@@ -3,3 +3,4 @@ samples/
 validation-report.json
 *.log
 .DS_Store
+dist/

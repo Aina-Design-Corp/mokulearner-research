@@ -1,0 +1,49 @@
+name: List a dataset by link
+description: Keep your data where it is; we list its moku and topics and link to it
+title: "[Link] "
+labels: ["dataset-link"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public. Do not include private links, contact details, or locations of burials, cultural sites or rare species.
+  - type: input
+    id: title
+    attributes:
+      label: Dataset title
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: "A DOI, repository page or Google Drive link. For Drive, share it as Viewer, never Editor."
+      placeholder: "https://doi.org/..."
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Where is it from?
+      description: The moku, the whole island, or all the islands
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it, in a sentence or two?
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: How should it be cited?
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before we list it
+      options:
+        - label: I own this dataset or may speak for its owner, and agree to a public listing with this link
+          required: true
+        - label: It does not reveal sensitive places or knowledge a community has asked to keep
+          required: true

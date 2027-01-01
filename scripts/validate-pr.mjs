@@ -9,9 +9,10 @@
  * 4. CSV required fields are present and non-null
  * 5. Value types match declared schema
  * 6. Coordinates within Hawaii bounds (lat 18-23, lng -161 to -154)
- * 7. No duplicate site_id values
- * 8. moku_ids validated when provided (warning only)
- * 9. Coverage required when data lacks coordinates and moku_ids
+ * 7. Every CSV row is named by a unique site_id or record_id
+ * 8. moku_ids validated when provided
+ * 9. A link-only dataset has a clean link and at least one moku; no data file is expected
+ * 10. Coverage required when data lacks coordinates and moku_ids
  *
  * Usage:
  *   CHANGED_DIRS="uh-ctahr/soil-koolaupoko-2025" node scripts/validate-pr.mjs
@@ -25,6 +26,7 @@ import { fileURLToPath } from 'url'
 import Ajv from 'ajv'
 import addFormats from 'ajv-formats'
 import { parse } from 'csv-parse/sync'
+import { linkProblem } from './lib/links.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
@@ -135,6 +137,16 @@ function validateContribution(dirPath) {
   let totalFlagged = 0
 
   for (const dataset of metadata.datasets) {
+    if (dataset.link) {
+      const problem = linkProblem(dataset.link.url)
+      const unknown = dataset.moku_ids.filter((id) => !validMokuIds.includes(id))
+      if (problem) result.errors.push(`Dataset "${dataset.title}": ${problem}`)
+      if (!dataset.moku_ids.length) result.errors.push(`Dataset "${dataset.title}": a link needs at least one moku`)
+      for (const id of unknown) result.errors.push(`Unknown moku_id: "${id}" in dataset "${dataset.title}" — see docs/moku-districts.md`)
+      if (problem || unknown.length || !dataset.moku_ids.length) result.valid = false
+      continue
+    }
+
     // Check data file exists
     const dataPath = join(dirPath, dataset.file)
     if (!existsSync(dataPath)) {
@@ -143,11 +155,12 @@ function validateContribution(dirPath) {
       continue
     }
 
-    // Validate moku_ids when provided (optional — warning only for invalid IDs)
+    // Validate moku_ids when provided (optional)
     if (Array.isArray(dataset.moku_ids) && dataset.moku_ids.length > 0) {
       for (const mokuId of dataset.moku_ids) {
         if (!validMokuIds.includes(mokuId)) {
-          result.warnings.push(`Unknown moku_id: "${mokuId}" in dataset "${dataset.title}" — verify against docs/moku-districts.md`)
+          result.errors.push(`Unknown moku_id: "${mokuId}" in dataset "${dataset.title}" — see docs/moku-districts.md`)
+          result.valid = false
         }
       }
     }
@@ -255,6 +268,13 @@ function validateContribution(dirPath) {
         }
       }
 
+      // The shared map names each record by one of these, so one must be filled in and unique
+      const names = (column) => new Set(records.map((r) => r[column]).filter(Boolean)).size === records.length
+      if (records.length > 0 && !names('site_id') && !names('record_id')) {
+        result.errors.push(`${dataset.file}: needs a site_id or record_id column that is filled in and unique on every row`)
+        result.valid = false
+      }
+
       // Validate individual records
       const siteIds = new Set()
       for (let i = 0; i < records.length; i++) {
@@ -287,10 +307,11 @@ function validateContribution(dirPath) {
         if (record.latitude && record.longitude) {
           if (!isNaN(lat) && !isNaN(lng)) {
             if (lat < 18 || lat > 23 || lng < -161 || lng > -154) {
-              result.warnings.push(
+              result.errors.push(
                 `Row ${row}: coordinates (${lat}, ${lng}) outside Hawaiʻi bounds`
               )
               totalFlagged++
+              result.valid = false
             }
           }
         }
