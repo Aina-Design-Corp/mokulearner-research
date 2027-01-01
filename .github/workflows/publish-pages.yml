@@ -1,5 +1,6 @@
-# Public page for the research commons — site/ is served as-is (no build
-# step; the page is hand-authored, dependency-free static HTML).
+# Public site for the research commons. scripts/build-site.mjs fills site/ from
+# this repository's own schemas, registry and contributions, and fails if they
+# disagree. A pull request builds but never deploys.
 #
 # The deploy job follows the kuleana-portal publication gate: it runs only
 # when the repository variable PUBLISH_PAGES is "true" (Settings → Secrets
@@ -10,7 +11,17 @@ name: publish-pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/publish-pages.yml']
+    paths: &site
+      - 'site/**'
+      - 'contributions/**'
+      - 'registry/**'
+      - 'schemas/**'
+      - 'docs/moku-districts.md'
+      - 'scripts/build-site.mjs'
+      - '.github/workflows/publish-pages.yml'
+  pull_request:
+    branches: [main]
+    paths: *site
   workflow_dispatch:
 
 permissions:
@@ -19,7 +30,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -27,9 +38,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm test
+      - run: node scripts/build-site.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && vars.PUBLISH_PAGES == 'true'

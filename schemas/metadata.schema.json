@@ -20,18 +20,36 @@
   "definitions": {
     "DatasetEntry": {
       "type": "object",
-      "required": [
-        "file",
-        "title",
-        "license",
-        "contribution_type",
-        "topics",
-        "quality",
-        "schema",
-        "required_fields"
+      "required": ["title", "contribution_type", "topics", "quality"],
+      "oneOf": [
+        { "required": ["file", "license", "schema", "required_fields"], "not": { "required": ["link"] } },
+        { "required": ["link", "moku_ids"], "not": { "required": ["file"] } }
       ],
       "additionalProperties": false,
       "properties": {
+        "link": {
+          "type": "object",
+          "description": "For a dataset that stays where its owner keeps it. Nothing is copied here. Give this or file, never both.",
+          "required": ["url", "access", "owner_agreed"],
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Where the dataset is kept: a DOI, a repository page or a Google Drive link. This address becomes public.",
+              "pattern": "^https://[^\\s]+$"
+            },
+            "access": {
+              "type": "string",
+              "enum": ["open", "on_request"],
+              "description": "open = anyone can read it at the link. on_request = the reader asks the owner there"
+            },
+            "owner_agreed": {
+              "type": "string",
+              "format": "date",
+              "description": "The date the owner agreed to this public listing"
+            }
+          }
+        },
         "file": {
           "type": "string",
           "description": "Filename of the data file (CSV or GeoJSON) in the same directory",
@@ -63,7 +81,7 @@
         },
         "moku_ids": {
           "type": "array",
-          "description": "Moku district IDs this dataset covers (optional — auto-derived from coordinates when possible)",
+          "description": "Moku district IDs this dataset covers (optional with a file that has coordinates; required for a link)",
           "items": {
             "type": "string",
             "pattern": "^[a-z]+-[a-z-]+$"

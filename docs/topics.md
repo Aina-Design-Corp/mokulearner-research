@@ -193,9 +193,12 @@ The topic vocabulary is extensible. If your research doesn't fit an existing top
 
 ## How Contributions Are Wired into the Graph
 
-Contributed datasets become nodes in the [Mokunet](https://hawaii.mokunet.us) provenance graph, where they create graph-grounded SDG alignment through `MEASURES_SDG` edges — the only SDG measurement in the platform backed by graph relationships.
+The runner is built in mokulearner-node (`scripts/ingest-research-contribution.ts`) and has not yet been applied, so no contribution is in the graph. It reads only what is merged here. For each dataset it writes:
 
-- **Observations** populate the spatial measurement layer. Geocoded records are assigned to moku districts and [H3 hexagonal cells](https://h3geo.org/) (resolution 8), then linked to SDGGoal nodes through `MEASURES_SDG` edges.
-- **Indicators** create `MEASURES_SDG` edges plus `REFINES_BASELINE` edges that explicitly track which county baselines are being supplemented. Because refinement requires spatial resolution, indicator data must include coordinates or explicit `moku_ids`.
+- One `ResearchContribution`, named `rc-{contributor}-{dataset folder}`, with its source commit, and one `ResearchRecord` per row. Each row needs a unique `site_id` or `record_id`.
+- `LOCATED_IN` from each record to its moku, found from the record's own coordinates through its [H3](https://h3geo.org/) cell (resolution 8), and `COVERS_DISTRICT` from the contribution to every moku its records fall in or its metadata declares.
+- `ABOUT_TOPIC` to each of its topics. The map's own datasets carry the same topics, which is how research and map layers are found together.
+- `MEASURES_SDG` to the goals its topics relate to, for observations and indicators.
+- `OBSERVED_AT` to a monitoring site, when a record was taken within 50 m of it.
 
-Both contribution types flow through the same spatial backbone, which is what enables cross-domain comparison at the district level.
+Datasets marked `restricted` are skipped. An indicator's `baseline_context` is kept on the contribution; linking it to the county baseline it refines is not built.

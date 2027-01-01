@@ -2,7 +2,9 @@
 
 Thank you for contributing research data to Hawaiʻi's shared research commons. This guide walks through the full contribution process — from registration to ingestion.
 
-Your contributed data becomes part of the [Mokunet](https://hawaii.mokunet.us) research commons, browsable through the [HKA Natural Resource Management](https://huikoeaina.ainadesign.org) portal. As the ingestion pipeline comes online, each contribution is compared against county-level baselines from [Data Commons](https://datacommons.org/), so your site-level research helps communities understand how local conditions relate to broader indicators like poverty rate, median income, and unemployment.
+Datasets are checked, reviewed and published in this repository today. Linking them to the [Mokunet](https://hawaii.mokunet.us) shared map is built but not switched on, so none is on the map yet.
+
+**Leave out** locations of burials, cultural sites or rare species, knowledge a community has asked to keep, and personal information. Everything here is public, and its history stays public even if a file is removed. Before you start, settle with the people of the place who could use the data, what they agreed to share, and what comes back to them.
 
 ## Prerequisites
 
@@ -49,7 +51,7 @@ See [docs/topics.md](docs/topics.md#contribution-types) for detailed guidance on
 
 ### Location Data
 
-If your data includes coordinates (`latitude` and `longitude` columns in WGS84), the platform will automatically assign records to the appropriate moku districts. This is the easiest path — just include the coordinates you already have.
+If your data includes coordinates (`latitude` and `longitude` columns in WGS84), each record is matched to the moku it falls in when it is added to the shared map. This is the easiest path — just include the coordinates you already have.
 
 If your data does not include coordinates, add a `coverage` field to your `metadata.json` describing the geographic scope (e.g., "Windward Oʻahu coastal wetlands" or "Statewide census tract data"). You can also optionally provide `moku_ids` if you know which districts apply.
 
@@ -194,6 +196,6 @@ Planned API shape: `GET /api/v1/research?moku=oahu-koolaupoko&topic=water`
 
 ## Questions?
 
-- Open a [discussion](https://github.com/Aina-Design-Corp/mokulearner-research/discussions) for general questions
+- Open an [issue](https://github.com/Aina-Design-Corp/mokulearner-research/issues/new/choose) for general questions
 - Open an [issue](https://github.com/Aina-Design-Corp/mokulearner-research/issues) for bug reports or feature requests
 - Visit [HKA Natural Resource Management](https://huikoeaina.ainadesign.org) for interactive data browsing and map tools

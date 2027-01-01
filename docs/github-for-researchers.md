@@ -99,7 +99,7 @@ Edit the `metadata.json` in your fork (click the pencil icon), fix the error, an
 Navigate to the file in your fork, click the pencil icon (for text files) or the "..." menu for other options, delete the old file if needed, then upload the correct one. Both operations appear as new commits in your fork and sync to your open PR.
 
 **My PR has been open for a while with no response. What should I do?**
-Post a comment on the PR asking for a review, or open a [discussion](https://github.com/Aina-Design-Corp/mokulearner-research/discussions).
+Post a comment on the PR asking for a review, or open an [issue](https://github.com/Aina-Design-Corp/mokulearner-research/issues/new/choose).
 
 **I need to add new records to a dataset I already contributed. Do I open a new PR?**
 Yes — replace your data file with the updated version and open a new PR. The ingestion system uses MERGE operations, so existing records stay and new records are added. See [CONTRIBUTING.md](../CONTRIBUTING.md#updating-existing-contributions) for details.
@@ -109,7 +109,7 @@ Yes — replace your data file with the updated version and open a new PR. The i
 ## Getting Help
 
 - [GitHub's own "Hello World" guide](https://docs.github.com/en/get-started/quickstart/hello-world) — 10-minute intro to GitHub concepts
-- [Open a discussion](https://github.com/Aina-Design-Corp/mokulearner-research/discussions) — general questions about the Research Commons
+- [Open an issue](https://github.com/Aina-Design-Corp/mokulearner-research/issues/new/choose) — general questions about the Research Commons
 - [Open an issue](https://github.com/Aina-Design-Corp/mokulearner-research/issues) — bug reports or requests
 
 For the full contribution workflow, see [CONTRIBUTING.md](../CONTRIBUTING.md).
