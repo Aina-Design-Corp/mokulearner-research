@@ -91,7 +91,10 @@
               "food_safety",
               "infrastructure",
               "demographics",
-              "community_wellbeing"
+              "community_wellbeing",
+              "land_governance",
+              "education_workforce",
+              "value_added"
             ]
           },
           "minItems": 1

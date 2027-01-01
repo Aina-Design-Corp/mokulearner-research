@@ -68,7 +68,7 @@ Every contribution needs a `metadata.json` file. Start from the [template](templ
 | `datasets[].license` | Yes | Open data license (CC-BY-4.0, CC0, etc.) |
 | `datasets[].citation` | No | Preferred citation for your dataset |
 | `datasets[].contribution_type` | Yes | `observation`, `indicator`, or `spatial_overlay` (see Step 2) |
-| `datasets[].topics` | Yes | Array from: land_environment, water, biodiversity, agriculture, coastal, climate, forestry, food_safety, infrastructure, demographics, community_wellbeing |
+| `datasets[].topics` | Yes | Array from: land_environment, water, biodiversity, agriculture, coastal, climate, forestry, food_safety, infrastructure, demographics, community_wellbeing, land_governance, education_workforce, value_added |
 | `datasets[].quality` | Yes | One of: preliminary, qualified, peer_reviewed |
 | `datasets[].coverage` | When needed | Text description of geographic scope (required if data lacks coordinate columns and no `moku_ids` provided) |
 | `datasets[].schema` | Yes | Column name to type mapping (`string`, `number`, `date`, `boolean`) |

@@ -57,8 +57,8 @@ These topics describe environmental observation data — geocoded samples and fi
 These topics describe statistical or survey data that can refine county-level federal baselines at the moku level. Contributions typically use `contribution_type: "indicator"` with a `baseline_context` block declaring which Data Commons variables they supplement.
 
 ### demographics
-- **Scope:** Population, land ownership, employment, housing at sub-county resolution
-- **Example datasets:** Population counts by neighborhood, land ownership records by ahupuaʻa, employment data by census tract, housing statistics by moku
+- **Scope:** Population, employment, housing at sub-county resolution
+- **Example datasets:** Population counts by neighborhood, employment data by census tract, housing statistics by moku
 - **Baseline refinement:** Directly refines county-level ACS/Census variables (e.g., `Count_Person`, `Median_Income_Household`, `UnemploymentRate_Person`)
 
 ### community_wellbeing
@@ -70,6 +70,19 @@ These topics describe statistical or survey data that can refine county-level fe
 - **Scope:** Water system capacity, energy grid data, transportation access, broadband coverage at sub-county resolution
 - **Example datasets:** Water system capacity by service area, energy grid data by substation zone, transportation access by community, broadband coverage by neighborhood
 - **Baseline refinement:** Supplements county-level housing, population, and unemployment indicators with infrastructure access data
+
+### education_workforce
+- **Scope:** Schools, colleges, training programs and career pathways
+- **Example datasets:** Enrollment by school, training programs by moku, graduates by career pathway
+- **Baseline refinement:** Supplements county-level unemployment and income indicators with training and education access
+
+## Spatial Overlay Topics
+
+These topics describe boundaries and designations. Contributions typically use `contribution_type: "spatial_overlay"`.
+
+### land_governance
+- **Scope:** Who holds land and what may happen on it — land use districts, county zoning, ownership and stewardship. Land ownership belongs here, not under `demographics`
+- **Example datasets:** Land ownership records by ahupuaʻa, zoning boundaries, state land use districts
 
 ## Cross-Domain Topics
 
@@ -86,6 +99,13 @@ These topics may use either contribution type depending on whether the data repr
 - **As indicator:** Renewable energy output by district, GHG emissions by sector at sub-county resolution
 - **Example datasets (observation):** Weather station data, ambient air monitoring
 - **Example datasets (indicator):** Solar generation by community, flood event frequency by moku
+
+### value_added
+- **Scope:** The steps between harvest and sale — washing, drying, milling, packing, labeling, selling
+- **As observation:** Drying and storage trials at specific sites
+- **As indicator:** Processing capacity or product sales at sub-county resolution
+- **Example datasets (observation):** Weight lost in drying by lot, storage temperature trials
+- **Example datasets (indicator):** Processing sites and capacity by moku
 
 ## Platform-Assigned Linkage
 
@@ -110,6 +130,9 @@ County-level baselines from Data Commons provide the federal reference point. Yo
 | infrastructure | indicator | Community infrastructure | SDG 6, 7, 11 | Housing units, population, unemployment rate |
 | demographics | indicator | Governance, empowerment | SDG 8, 11 | All 16 county-level variables |
 | community_wellbeing | indicator | Health & care | SDG 8, 11 | Population, median household income, poverty rate |
+| land_governance | spatial_overlay | Governance, empowerment | SDG 11, 15 | None |
+| education_workforce | indicator | Education & capacity building | SDG 8 | Unemployment rate, median household income |
+| value_added | observation or indicator | Economy & production | SDG 8, 12 | Median household income, unemployment rate |
 
 ## Sample Context (for Observation Contributions)
 

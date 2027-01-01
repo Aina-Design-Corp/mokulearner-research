@@ -57,6 +57,9 @@ body:
         - label: "infrastructure"
         - label: "demographics"
         - label: "community_wellbeing"
+        - label: "land_governance"
+        - label: "education_workforce"
+        - label: "value_added"
 
   - type: textarea
     id: coverage
